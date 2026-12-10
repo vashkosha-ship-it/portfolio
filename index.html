@@ -35,7 +35,7 @@ a{color:inherit}img{display:block;max-width:100%}
 /* toolbar */
 .bar{position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:16px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font:800 15px Unbounded,sans-serif;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font:800 15px Unbounded,sans-serif;text-decoration:none}
 .logo i{width:28px;height:28px;border-radius:8px;background:var(--pink);display:grid;place-items:center}
 .file{font-size:14px;color:var(--mute);white-space:nowrap}
 .nav{display:flex;gap:4px;margin-left:auto}
@@ -89,7 +89,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .fr:hover .im::after,.fr.on .im::after{opacity:1}
 .fr.on{z-index:9}.fr.on .im{box-shadow:0 34px 60px -20px rgba(20,20,50,.6)}
 .f1{grid-area:a;justify-self:start}.f2{grid-area:b;justify-self:end;margin-top:56px}.f3{grid-area:c;justify-self:start;margin-left:5%;margin-top:40px}.f4{grid-area:d;justify-self:end;margin-right:2%;margin-top:-20px}
-.pin{position:absolute;z-index:7;left:calc(50% + 20px);top:150px;display:flex;align-items:flex-start;gap:8px;animation:pop .4s 3s both}
+.pin{display:none;position:absolute;z-index:7;left:calc(50% + 20px);top:150px;align-items:flex-start;gap:8px;animation:pop .4s 3s both}
 .pin b{width:34px;height:34px;flex:none;border-radius:50% 50% 50% 4px;background:var(--pink);color:#fff;display:grid;place-items:center;font:800 14px Unbounded,sans-serif;box-shadow:0 0 0 3px var(--panel)}
 .pin p{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 10px 24px -12px rgba(0,0,0,.3);max-width:220px}
 .pin p em{display:block;font-style:normal;font-weight:700;font-size:13px}
@@ -118,7 +118,7 @@ h2{margin:0;font:800 clamp(34px,5vw,60px)/1.02 Unbounded,sans-serif;letter-spaci
 .card .lab{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--dkmute);margin-bottom:8px}
 .card .lab svg{flex:none}
 .card .lab span:first-child{display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.card .lab span:last-child{white-space:nowrap}
+.card .lab span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:58%}
 .pic{position:relative;border-radius:6px}
 .pic .clip{overflow:hidden;border-radius:6px;background:var(--dk2)}
 .pic .clip{position:relative}
@@ -192,8 +192,8 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
 .tools button:hover{background:#2e2e35}
 .tools button[aria-pressed=true]{background:var(--blue);color:#fff}
 .tools button svg{width:20px;height:20px}
-.tools .sw{width:22px;height:22px;border-radius:50%;border:2px solid #1e1e22;box-shadow:0 0 0 2px transparent}
-.tools .sw[aria-pressed=true]{background:none;box-shadow:0 0 0 2px #fff}
+.tools .sw::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c)}
+.tools .sw[aria-pressed=true]{background:none}.tools .sw[aria-pressed=true]::before{box-shadow:0 0 0 2px #1e1e22,0 0 0 4px #fff}
 .tools hr{width:1px;height:26px;border:0;background:#3a3a42;margin:0 4px}
 .tools [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:52px;left:50%;translate:-50% 0;background:#1e1e22;color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
 .tools.off{opacity:0;transform:translateY(20px);pointer-events:none}
@@ -212,6 +212,8 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
 .search input::placeholder{color:var(--dkmute)}
 .search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--dkmute)}
 .search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:600 12px Manrope,sans-serif;color:var(--dkmute);border:1px solid var(--dkline);border-radius:6px;padding:2px 7px}
+@media(min-width:1240px){.pin{display:flex}}
+@media(min-width:1001px) and (max-width:1239px){.lead{max-width:430px}}
 @media(min-width:1001px){.hero>.wrap{padding-left:max(4vw,104px)}.tools{left:18px;bottom:auto;top:50%;translate:0 -50%;flex-direction:column}.tools hr{width:26px;height:1px;margin:4px 0}.tools [data-tip]:hover::after{bottom:auto;top:50%;left:54px;translate:0 -50%}.tools.off{transform:translateX(-20px)}}
 @media(max-width:1000px){
  .board{grid-template-columns:minmax(0,1fr) minmax(0,300px) minmax(0,1fr);gap:22px 20px}
@@ -236,6 +238,7 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
  .c2{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cur.me{left:100%;top:100%}}
+@media(max-width:380px){.tools button{width:38px;height:38px}.tools{padding:4px;gap:2px}.tools hr{margin:0 2px}}
 </style>
 </head>
 <body>
@@ -281,9 +284,9 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
   <button type="button" data-m="pen" aria-pressed="false" data-tip="Перо · P" aria-label="Перо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.5-5.5L16 4l4 4L9.5 18.5z"/><path d="M13.5 6.5l4 4"/></svg></button>
   <button type="button" data-m="comment" aria-pressed="false" data-tip="Комментарий · C" aria-label="Комментарий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1-3.6A8 8 0 0 1 4 12z"/></svg></button>
   <hr>
-  <button type="button" class="sw" data-c="#ff3eb5" aria-pressed="true" style="background:#ff3eb5" aria-label="Розовый" data-tip="Розовый"></button>
-  <button type="button" class="sw" data-c="#0d99ff" aria-pressed="false" style="background:#0d99ff" aria-label="Синий" data-tip="Синий"></button>
-  <button type="button" class="sw" data-c="#ffcd29" aria-pressed="false" style="background:#ffcd29" aria-label="Жёлтый" data-tip="Жёлтый"></button>
+  <button type="button" class="sw" data-c="#ff3eb5" aria-pressed="true" style="--c:#ff3eb5" aria-label="Розовый" data-tip="Розовый"></button>
+  <button type="button" class="sw" data-c="#0d99ff" aria-pressed="false" style="--c:#0d99ff" aria-label="Синий" data-tip="Синий"></button>
+  <button type="button" class="sw" data-c="#ffcd29" aria-pressed="false" style="--c:#ffcd29" aria-label="Жёлтый" data-tip="Жёлтый"></button>
   <hr>
   <button type="button" id="clr" data-tip="Очистить холст" aria-label="Очистить холст"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
  </div>
