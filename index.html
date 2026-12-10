@@ -6,7 +6,7 @@
 <title>Amainatari — UX/UI дизайнер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a confident young UI designer — playful, precise, loud where it counts.
    IDEA: the page is her Figma file: dot-grid canvas, named frames you can drag, selection handles, live cursors, comment pins.
@@ -54,8 +54,9 @@ a{color:inherit}img{display:block;max-width:100%}
 .status b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
 .sel{grid-area:n;justify-self:center;position:relative;z-index:3;padding:10px 22px}
 .sel h1{margin:0;font:900 clamp(30px,8.4vw,120px)/1.02 Unbounded,sans-serif;letter-spacing:-.035em;white-space:nowrap}
-.sel h1 span{background:linear-gradient(100deg,var(--blue) 0 20%,var(--pink) 26% 38%,var(--ink) 50%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:300% 100%;background-position:100% 0;animation:fill 1.4s 1.5s cubic-bezier(.6,0,.2,1) both}
-@keyframes fill{from{background-position:0 0}to{background-position:100% 0}}
+.sel h1 .ch{display:inline-block;font-weight:var(--w,900);color:var(--cc,inherit);transition:font-weight .35s cubic-bezier(.2,.8,.2,1),color .35s}
+.sel h1 .ch.wave{animation:wave .9s cubic-bezier(.3,0,.2,1) both}
+@keyframes wave{0%{font-weight:900}40%{font-weight:200;color:var(--pink)}100%{font-weight:900}}
 .box{position:absolute;inset:0;border:2px solid var(--blue);animation:draw 1.2s .3s cubic-bezier(.6,0,.3,1) both}
 .box i{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--blue)}
 .box i:nth-child(1){left:-6px;top:-6px}.box i:nth-child(2){right:-6px;top:-6px}.box i:nth-child(3){left:-6px;bottom:-6px}.box i:nth-child(4){right:-6px;bottom:-6px}
@@ -198,20 +199,39 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
 .tools [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:52px;left:50%;translate:-50% 0;background:#1e1e22;color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
 .tools.off{opacity:0;transform:translateY(20px);pointer-events:none}
 .ink{position:absolute;inset:0;z-index:10;pointer-events:none;touch-action:none}
-.hero.mode-pen .ink,.hero.mode-comment .ink{pointer-events:auto}
+.hero.mode-pen .ink,.hero.mode-comment .ink,.hero.mode-stamp .ink{pointer-events:auto}
 .notes{position:absolute;inset:0;z-index:11;pointer-events:none}
 .note{position:absolute;display:flex;gap:8px;align-items:flex-start;pointer-events:auto;translate:-4px -34px}
 .note b{width:30px;height:30px;flex:none;border-radius:50% 50% 50% 4px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 11px Manrope,sans-serif;box-shadow:0 0 0 3px var(--panel)}
 .note div{background:var(--panel);border:1px solid var(--line);border-radius:4px 12px 12px 12px;padding:7px 10px;font-size:14px;line-height:1.4;max-width:220px;box-shadow:0 10px 24px -12px rgba(0,0,0,.3)}
 .note input{font:500 15px Manrope,sans-serif;border:0;outline:0;background:none;color:var(--ink);width:190px}
 .note div small{display:block;font-weight:700;font-size:12px;color:var(--mute)}
+/* stickers, chat, vinyl, confetti */
+.stk{position:absolute;pointer-events:auto;translate:-50% -50%;rotate:var(--r);padding:8px 16px;border-radius:14px;background:var(--c);color:#141418;font:800 clamp(15px,1.6vw,20px) Unbounded,sans-serif;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.35);animation:stk .45s cubic-bezier(.2,1.6,.4,1) both;cursor:default}
+.stk.w{color:#fff}
+@keyframes stk{from{scale:2.2;opacity:0}}
+.cur span.say{max-width:240px;white-space:normal;line-height:1.35;padding:6px 10px}
+.chat{position:absolute;z-index:14;display:none;translate:18px 18px}
+.chat.on{display:block}
+.chat input{width:230px;min-height:40px;padding:0 12px;border:0;border-radius:2px 12px 12px 12px;background:var(--blue);color:#fff;font:600 15px Manrope,sans-serif;outline:0;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.chat input::placeholder{color:rgba(255,255,255,.75)}
+.pic.vinyl .clip{transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:1;transform-origin:0 50%}
+.vin{position:absolute;top:3%;right:0;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 0 17%,#0c0c0f 17.4% 18.6%,transparent 19%),repeating-radial-gradient(circle at 50% 50%,#1b1b21 0 1.6px,#2b2b33 1.6px 3px);box-shadow:inset 0 0 0 3px #3a3a44,0 16px 34px -12px rgba(0,0,0,.7);display:grid;place-items:center}
+.vin::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 12%,rgba(255,255,255,.2) 16%,transparent 22% 62%,rgba(255,255,255,.14) 66%,transparent 72%)}
+.vin b{width:34%;aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 3px #0c0c0f}
+.vin b::after{content:"";display:block;width:12%;aspect-ratio:1;margin:44%;border-radius:50%;background:var(--dk)}
+.card:hover .pic.vinyl .clip,.card:focus-visible .pic.vinyl .clip{transform:scale(.64)}
+.vin{transition:translate .55s cubic-bezier(.2,.8,.2,1)}.card:hover .vin,.card:focus-visible .vin{translate:4% 0}
+.card:hover .vin,.card:focus-visible .vin{animation:spin 1.8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none;width:100%;height:100%}
 /* search */
 .tools-w{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .search{position:relative;flex:1 1 220px}
 .search input{width:100%;min-height:50px;padding:0 64px 0 42px;border-radius:12px;border:1px solid var(--dkline);background:var(--dk2);color:var(--dkink);font:500 16px Manrope,sans-serif}
 .search input::placeholder{color:var(--dkmute)}
 .search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--dkmute)}
-.search kbd{position:absolute;right:12px;top:50%;translate:0 -50%;font:600 12px Manrope,sans-serif;color:var(--dkmute);border:1px solid var(--dkline);border-radius:6px;padding:2px 7px}
+.search kbd{white-space:nowrap;position:absolute;right:12px;top:50%;translate:0 -50%;font:600 12px Manrope,sans-serif;color:var(--dkmute);border:1px solid var(--dkline);border-radius:6px;padding:2px 7px}
 @media(min-width:1240px){.pin{display:flex}}
 @media(min-width:1001px) and (max-width:1239px){.lead{max-width:430px}}
 @media(min-width:1001px){.hero>.wrap{padding-left:max(4vw,104px)}.tools{left:18px;bottom:auto;top:50%;translate:0 -50%;flex-direction:column}.tools hr{width:26px;height:1px;margin:4px 0}.tools [data-tip]:hover::after{bottom:auto;top:50%;left:54px;translate:0 -50%}.tools.off{transform:translateX(-20px)}}
@@ -238,7 +258,6 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
  .c2{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cur.me{left:100%;top:100%}}
-@media(max-width:380px){.tools button{width:38px;height:38px}.tools{padding:4px;gap:2px}.tools hr{margin:0 2px}}
 </style>
 </head>
 <body>
@@ -265,7 +284,7 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
    <div class="center">
     <span class="status"><b></b>Открыта для фриланса и полной занятости</span>
     <div class="sel">
-     <h1><span>Amainatari</span></h1>
+     <h1 id="name" aria-label="Amainatari">Amainatari</h1>
      <div class="box" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="size">UX/UI дизайнер</span></div>
      <div class="cur me" aria-hidden="true"><svg class="ptr" style="color:var(--pink)"><use href="#ptr"/></svg><span style="background:var(--pink)">Amainatari</span></div>
     </div>
@@ -278,21 +297,22 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
  </div>
  <canvas class="ink" id="ink" aria-hidden="true"></canvas>
  <div class="notes" id="notes"></div>
+ <div class="chat" id="chat"><input id="chatIn" maxlength="60" placeholder="Скажите что-нибудь…" aria-label="Сообщение в чате курсора"></div>
  <div class="pin" aria-hidden="true"><b>A</b><p><em>Amainatari</em>Двигайте фреймы или возьмите перо слева</p></div>
  <div class="tools" role="toolbar" aria-label="Инструменты холста">
   <button type="button" data-m="move" aria-pressed="true" data-tip="Перемещение · V" aria-label="Перемещение"><svg viewBox="0 0 20 22"><use href="#ptr"/></svg></button>
   <button type="button" data-m="pen" aria-pressed="false" data-tip="Перо · P" aria-label="Перо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.5-5.5L16 4l4 4L9.5 18.5z"/><path d="M13.5 6.5l4 4"/></svg></button>
   <button type="button" data-m="comment" aria-pressed="false" data-tip="Комментарий · C" aria-label="Комментарий"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1-3.6A8 8 0 0 1 4 12z"/></svg></button>
+  <button type="button" data-m="stamp" aria-pressed="false" data-tip="Стикер · S" aria-label="Стикер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></button>
   <hr>
-  <button type="button" class="sw" data-c="#ff3eb5" aria-pressed="true" style="--c:#ff3eb5" aria-label="Розовый" data-tip="Розовый"></button>
-  <button type="button" class="sw" data-c="#0d99ff" aria-pressed="false" style="--c:#0d99ff" aria-label="Синий" data-tip="Синий"></button>
-  <button type="button" class="sw" data-c="#ffcd29" aria-pressed="false" style="--c:#ffcd29" aria-label="Жёлтый" data-tip="Жёлтый"></button>
+  <button type="button" class="sw" id="sw" aria-pressed="true" style="--c:#ff3eb5" aria-label="Цвет: розовый. Нажмите, чтобы сменить" data-tip="Сменить цвет"></button>
   <hr>
   <button type="button" id="clr" data-tip="Очистить холст" aria-label="Очистить холст"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
  </div>
  <div class="cur you" id="you" aria-hidden="true"><svg class="ptr" style="color:var(--blue)"><use href="#ptr"/></svg><span style="background:var(--blue)">Вы</span></div>
 </section>
 
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
 
 <section class="sec works" id="works">
@@ -300,7 +320,7 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
   <div class="head">
    <div><h2>Работы</h2><p id="count">21 проект: приложения, сайты, брендинг, презентации и графика</p></div>
    <div class="tools-w">
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Найти проект" aria-label="Найти проект"><kbd>/</kbd></label>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Найти проект" aria-label="Найти проект"><kbd>Ctrl K</kbd></label>
     <div class="seg" id="seg" role="group" aria-label="Фильтр проектов"></div>
    </div>
   </div>
@@ -384,12 +404,17 @@ const P=[
  {img:'f7',t:'F7 tech',k:'web',kind:'Лендинг',d:'Лендинг технологической компании, которая превращает большие данные в прогнозы и решения для бизнеса.',u:'230805551/F7-tech'},
  {img:'grave-1',t:'Кладбище брендов газировки',k:'brand',kind:'Исследование брендов',d:'Исследование 17 брендов газировки по модели Graveyard: кого вспоминают сами, кого узнают по списку и что покупают. Диаграмма «кладбища», показатели по брендам и рекомендации каждому. Университет МИСИС, 2026.',g:['grave-3','grave-4','grave-5','grave-6','grave-8']},
  {img:'neverlove',t:'Neverlove',k:'web',kind:'Сайт группы',d:'Сайт рок-группы: кислотные градиенты, гранж-фотографии и адаптивные версии для телефона.',u:'228406619/lending-Neverlove'},
+ {img:'conf-1',t:'От образа угрозы к образу заботы',k:'deck',kind:'Доклад на конференцию',d:'Доклад НИТУ МИСИС, 2026: как визуальный язык влияет на обучение молодёжи кибергигиене. Разбор шести методов — от кампаний на страхе до персонажа-компаньона — и сценарий, где компаньон помогает распознать фишинг. Соавторы: Е. Г. Коржов и Е. В. Иванова.',g:['conf-2','conf-3','conf-4','conf-5','conf-6','conf-7','conf-8','conf-9']},
  {img:'law-1',t:'Авторские права',k:'deck',kind:'Презентация',d:'Презентация к семинару об ответственности за нарушение авторских прав: гражданская, административная и уголовная. Коллажный стиль в синем и оранжевом, разбор судебной практики и чек-лист перед публикацией контента.',g:['law-2','law-3','law-4','law-5','law-6','law-7','law-8','law-9']},
  {img:'fast-1',t:'Фастфуд в соцсетях',k:'brand',kind:'Аналитика соцсетей',d:'Сравнение соцсетей «Вкусно — и точка», Rostic’s и Бургер Кинг за месяц: охваты, вовлечённость, из чего состоит контент и что работает. В конце — рекомендации бренду.',g:['fast-3','fast-5','fast-7','fast-10','fast-14']},
  {img:'sport',t:'Sport App',k:'app',kind:'Мобильное приложение',d:'Фитнес-приложение: шаги, сон и фазы сна на тёмном интерфейсе с 3D-персонажем.',u:'186431501/fitnes-prilozhenie-Sport-App'},
+ {img:'domino',t:'Домино',k:'graphic',kind:'Анимация',v:'domino',d:'Короткая анимация: шарик скатывается с горки и запускает цепочку доминошек, которые растут от маленькой к большой. Последняя костяшка сбивает башню из букв N-E-W-T-O-N.'},
  {img:'render3d',t:'Геометрия',k:'graphic',kind:'3D-графика',d:'3D-сцена из геометрических форм на подиуме: золотой тор, кубик терраццо, деревянный цилиндр и ступени в клетку. Работа со светом и материалами.'},
  {img:'pechenka',t:'Pechen’ka',k:'app',kind:'Мобильное приложение',d:'Приложение домашней пекарни: вход, каталог тортов, карточка товара и корзина.',u:'185800509/mobilnoe-prilozhenie-dlja-Pechenka'},
  {img:'coffee',t:'Hot Black',k:'app',kind:'Мобильное приложение',d:'Приложение кофейни: акции, меню и сборка напитка с объёмом и добавками.',u:'169957871/mobilnoe-prilozhenie-dlja-kofejni'},
+ {img:'kuhni',t:'Кухни',k:'graphic',kind:'Обложка сингла',vinyl:1,d:'Обложка сингла «Кухни» группы «Бонд с кнопкой» для лейбла «Звуковой двор»: ночная панелька, в которой горят окна кухонь. Первая из серии трёх обложек.'},
+ {img:'mayaki',t:'Маяки',k:'graphic',kind:'Обложка сингла',vinyl:1,d:'Обложка сингла «Маяки» группы «Бонд с кнопкой»: маяк в ночном море и два луча света. Вторая обложка серии.'},
+ {img:'fonar',t:'Фонарь',k:'graphic',kind:'Обложка сингла',vinyl:1,d:'Обложка сингла «Фонарь» группы «Бонд с кнопкой»: снег в свете уличного фонаря над спящим городом. Третья обложка серии.'},
  {img:'newyear',t:'Новогодняя открытка',k:'graphic',kind:'Графический дизайн',d:'Корпоративная новогодняя открытка для компании «Системы и информационные технологии», 2024: стеклянные шары с росписью и поздравление коллегам и партнёрам.'},
  {img:'yandex',t:'Яндекс Аналитика',k:'web',kind:'Лендинг',d:'Лендинг сервиса аналитики: что даёт сервис, как получить данные и подключиться.',u:'178608801/lending-dlja-jandeks-analitiki'},
  {img:'paycent',t:'PayCent',k:'web',kind:'Лендинг',d:'Лендинг курса о трейдинге и криптовалюте: тёмный экран, живой узор и программа обучения таймлайном.',u:'186431663/lending-dlja-kripty'},
@@ -398,7 +423,7 @@ const P=[
  {img:'meditation',t:'Медитация',k:'app',kind:'Мобильное приложение',d:'Приложение для медитации: мягкие формы, пастельная палитра и сессии по шагам.',u:'142337703/prilozhenie-dlja-meditacii'},
  {img:'flowers',t:'Цветочный магазин',k:'web',kind:'Сайт',d:'Каталог цветочного магазина: букеты, подарки и открытки с ценами.',u:'143821687/sajt-dlja-cvetochnogo-magazina'}
 ];
-const SZ={'1200x675':['six','grave','fast','render3d','sem','law'],'720x900':['poster'],'1200x964':['newyear'],'902x1296':['book-'],'1800x886':['book-sheet']};
+const SZ={'1200x675':['six','grave','fast','render3d','sem','law','conf'],'960x540':['domino'],'1x1':['kuhni','mayaki','fonar'],'720x900':['poster'],'1200x964':['newyear'],'902x1296':['book-'],'1800x886':['book-sheet']};
 const ratio=n=>{for(const k of Object.keys(SZ).reverse())if(SZ[k].some(p=>n.startsWith(p))){const[w,h]=k.split('x');return h/w}return 613/781};
 const SRC=n=>`img/${n}.jpg`,VID=n=>`img/${n}.mp4`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -428,7 +453,7 @@ hf.innerHTML=HERO.map((i,n)=>`<button class="fr f${n+1}" type="button" data-i="$
 wire(hf);
 
 /* ticker */
-const T=['UX/UI дизайн','Мобильные приложения','Брендинг','Презентации','Лендинги','Исследования брендов','Полиграфия','Моушн','3D-графика','Прототипы'];
+const T=['UX/UI дизайн','Мобильные приложения','Брендинг','Обложки','Презентации','Анимация','Лендинги','Исследования брендов','Полиграфия','Моушн','3D-графика','Прототипы'];
 const line=T.map(t=>`<span>${esc(t)}<svg width="18" height="18" viewBox="0 0 12 12"><use href="#hash"/></svg></span>`).join('');
 document.getElementById('tk').innerHTML=line+line;
 
@@ -437,7 +462,7 @@ const F={all:'Все',app:'Приложения',web:'Сайты',brand:'Бре�
 const pl=(n,f)=>f[(n%10===1&&n%100!==11)?0:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?1:2];
 const grid=document.getElementById('grid'),q=document.getElementById('q');let shown=[],filt='all',cols=0;
 const ncols=()=>innerWidth>1000?3:innerWidth>600?2:1;
-const card=i=>{const p=P[i];const pages=p.g?`<em class="pg">${p.g.length+1} ${p.unit||'слайдов'}</em>`:(p.v?'<em class="pg">Видео</em>':'');return `<button class="card" type="button" data-i="${i}"><div class="lab"><span>${hash}${esc(p.t)}</span><span>${esc(p.kind)}</span></div><div class="pic"><div class="clip">${media(p,1)}${pages}</div><i></i><i></i><i></i><i></i><em>Открыть</em></div><h3>${esc(p.t)}</h3><p>${esc(short(p))}</p></button>`};
+const card=i=>{const p=P[i];const pages=p.g?`<em class="pg">${p.g.length+1} ${p.unit||'слайдов'}</em>`:(p.v?'<em class="pg">Видео</em>':'');return `<button class="card" type="button" data-i="${i}"><div class="lab"><span>${hash}${esc(p.t)}</span><span>${esc(p.kind)}</span></div><div class="pic${p.vinyl?' vinyl':''}">${p.vinyl?`<span class="vin" aria-hidden="true"><b style="background-image:url('${SRC(p.img)}')"></b></span>`:''}<div class="clip">${media(p,1)}${pages}</div><i></i><i></i><i></i><i></i><em>${p.vinyl?'Поставить пластинку':'Открыть'}</em></div><h3>${esc(p.t)}</h3><p>${esc(short(p))}</p></button>`};
 function render(){
  const term=q.value.trim().toLowerCase();cols=ncols();
  shown=P.map((_,i)=>i).filter(i=>(filt==='all'||P[i].k===filt)&&(!term||(P[i].t+' '+P[i].kind+' '+P[i].d).toLowerCase().includes(term)));
@@ -496,7 +521,7 @@ document.getElementById('layers').innerHTML=L.map(([k,t,s])=>`<li class="${s?'su
 const hero=document.getElementById('hero'),you=document.getElementById('you'),yl=you.querySelector('span');
 const fine=matchMedia('(pointer:fine)').matches&&!reduce;
 let mode='move',color='#ff3eb5';
-const LBL={move:'Вы',pen:'Рисуете',comment:'Нажмите, чтобы оставить комментарий'};
+const LBL={move:'Вы',pen:'Рисуете',comment:'Нажмите, чтобы оставить комментарий',stamp:'Нажмите, чтобы поставить стикер'};
 if(fine){
  hero.classList.add('nocur');
  hero.addEventListener('pointerenter',()=>hero.classList.add('live'));
@@ -505,13 +530,17 @@ if(fine){
   const ot=!!e.target.closest('.tools');you.style.opacity=ot?0:'';if(act||ot)return;if(mode!=='move'){yl.textContent=LBL[mode];return}
   yl.textContent=e.target.closest('.fr')?'Перетащите или нажмите':(e.target.closest('a,button')?'Нажать':'Вы')});
 }else{you.remove()}
-function setMode(m){mode=m;hero.classList.remove('mode-pen','mode-comment');if(m!=='move')hero.classList.add('mode-'+m);
+function setMode(m){mode=m;hero.classList.remove('mode-pen','mode-comment','mode-stamp');if(m!=='move')hero.classList.add('mode-'+m);
  document.querySelectorAll('.tools [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));if(fine)yl.textContent=LBL[m]}
 document.querySelectorAll('.tools [data-m]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
-document.querySelectorAll('.tools [data-c]').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.c;document.querySelectorAll('.tools [data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(mode==='move')setMode('pen')}));
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;const k=e.key.toLowerCase();
- if(k==='/'){e.preventDefault();q.focus();q.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return}
- const m={v:'move','м':'move',p:'pen','з':'pen',c:'comment','с':'comment'}[k];if(m)setMode(m);if(k==='escape')setMode('move')});
+const COLS=[['#ff3eb5','розовый'],['#0d99ff','синий'],['#ffcd29','жёлтый'],['#14ae5c','зелёный']];let ci=0;
+const swb=document.getElementById('sw');
+swb.addEventListener('click',()=>{ci=(ci+1)%COLS.length;color=COLS[ci][0];swb.style.setProperty('--c',color);swb.setAttribute('aria-label',`Цвет: ${COLS[ci][1]}. Нажмите, чтобы сменить`);if(mode==='move')setMode('pen')});
+const goSearch=()=>{q.focus();q.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='k'||e.key.toLowerCase()==='л')){e.preventDefault();goSearch();return}
+ if(e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;const k=e.key.toLowerCase();
+ if(k==='/'||k==='.'){e.preventDefault();if(fine&&hero.classList.contains('live'))openChat();else goSearch();return}
+ const m={v:'move','м':'move',p:'pen','з':'pen',c:'comment','с':'comment',s:'stamp','ы':'stamp'}[k];if(m)setMode(m);if(k==='escape')setMode('move')});
 
 new IntersectionObserver(([en])=>{document.querySelector('.tools').classList.toggle('off',!en.isIntersecting);if(!en.isIntersecting&&mode!=='move')setMode('move')},{threshold:.25}).observe(hero);
 
@@ -521,10 +550,15 @@ function fit(){const r=hero.getBoundingClientRect(),d=devicePixelRatio||1;ink.wi
 function path(s){cx.strokeStyle=s.c;cx.lineWidth=4;cx.lineCap=cx.lineJoin='round';cx.beginPath();s.p.forEach(([x,y],j)=>{const X=x*ink.clientWidth,Y=y*ink.clientHeight;j?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke()}
 function draw(){cx.clearRect(0,0,ink.width,ink.height);strokes.forEach(path)}
 const rel=e=>{const r=ink.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
-ink.addEventListener('pointerdown',e=>{if(mode==='pen'){ink.setPointerCapture(e.pointerId);now={c:color,p:[rel(e)]};strokes.push(now)}else if(mode==='comment'){e.preventDefault();addNote(rel(e))}});
+ink.addEventListener('pointerdown',e=>{if(mode==='pen'){ink.setPointerCapture(e.pointerId);now={c:color,p:[rel(e)]};strokes.push(now)}else if(mode==='comment'){e.preventDefault();addNote(rel(e))}else if(mode==='stamp'){e.preventDefault();addStamp(rel(e))}});
 ink.addEventListener('pointermove',e=>{if(!now)return;now.p.push(rel(e));draw()});
 const up=()=>{now=null};ink.addEventListener('pointerup',up);ink.addEventListener('pointercancel',up);
 fit();if(document.fonts)document.fonts.ready.then(fit);setTimeout(fit,2500);
+
+/* stickers */
+const ST=['Вау!','Огонь','Беру в команду','Красиво','+1','Хочу так же','Это шедевр','Лайк'];let sti=0;
+function addStamp([x,y]){const d=document.createElement('div');d.className='stk'+(color==='#0d99ff'||color==='#14ae5c'?' w':'');d.textContent=ST[sti++%ST.length];
+ d.style.left=x*100+'%';d.style.top=y*100+'%';d.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');d.style.setProperty('--c',color);notes.appendChild(d)}
 
 /* comments */
 const notes=document.getElementById('notes');
@@ -551,6 +585,48 @@ function placePin(){if(!pin||getComputedStyle(pin).display==='none')return;const
  pin.style.top=Math.max(12,S.top-H.top-pin.offsetHeight-18)+'px';pin.style.left=(S.left-H.left+S.width*.55)+'px'}
 placePin();if(document.fonts)document.fonts.ready.then(placePin);addEventListener('resize',placePin);
 
+/* name: letters get lighter near the cursor (variable Unbounded), wave on load and on tap */
+const nm=document.getElementById('name');
+nm.innerHTML=[...'Amainatari'].map(c=>`<span class="ch" aria-hidden="true">${c}</span>`).join('');
+const chs=[...nm.querySelectorAll('.ch')];
+chs.forEach(c=>c.addEventListener('animationend',()=>c.classList.remove('wave')));
+const wave=d=>chs.forEach((c,i)=>{c.classList.remove('wave');void c.offsetWidth;c.style.animationDelay=(d+i*.07)+'s';c.classList.add('wave')});
+if(!reduce){wave(1.4);nm.addEventListener('click',()=>wave(0))}
+if(fine)hero.addEventListener('pointermove',e=>{chs.forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2)),k=Math.max(0,1-d/220);
+ c.style.setProperty('--w',Math.round(900-700*k));c.style.setProperty('--cc',k>.55?'var(--pink)':'inherit')})});
+hero.addEventListener('pointerleave',()=>chs.forEach(c=>{c.style.removeProperty('--w');c.style.removeProperty('--cc')}));
+
+/* cursor chat: press / on the canvas, Amainatari answers */
+const chat=document.getElementById('chat'),chatIn=document.getElementById('chatIn');let botSay=()=>{};
+function openChat(){const t=you.style.transform.match(/-?[\d.]+/g)||[0,0];chat.style.left=t[0]+'px';chat.style.top=t[1]+'px';chat.classList.add('on');chatIn.value='';chatIn.focus()}
+const REPLY=['Привет! Рада, что заглянули','Спасибо! Загляните в «Работы» ниже','Пишите на Behance — отвечу','Попробуйте стикеры на панели слева','Хорошего дня!'];let ri=0;
+chatIn.addEventListener('keydown',e=>{if(e.key==='Escape'){chat.classList.remove('on')}
+ if(e.key==='Enter'){const v=chatIn.value.trim();chat.classList.remove('on');if(!v)return;yl.textContent=v;yl.classList.add('say');
+  setTimeout(()=>{yl.classList.remove('say');yl.textContent='Вы'},4500);setTimeout(()=>botSay(REPLY[ri++%REPLY.length]),1100)}});
+chatIn.addEventListener('blur',()=>chat.classList.remove('on'));
+
+/* confetti */
+const fx=document.getElementById('fx'),fc=fx.getContext('2d');let parts=[],fxOn=false;
+function burst(x,y,n=110){if(reduce)return;const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;fc.setTransform(d,0,0,d,0,0);
+ const C=['#ff3eb5','#0d99ff','#ffcd29','#14ae5c','#ffffff'];
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6,w:5+Math.random()*7,h:3+Math.random()*5,c:C[i%C.length],l:90+Math.random()*50})}
+ if(!fxOn){fxOn=true;requestAnimationFrame(tickFx)}}
+function tickFx(){fc.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l-->0&&p.y<innerHeight+20);
+ for(const p of parts){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=.15;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.globalAlpha=Math.min(1,p.l/30);fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);fc.restore()}
+ if(parts.length)requestAnimationFrame(tickFx);else{fxOn=false;fc.clearRect(0,0,innerWidth,innerHeight)}}
+const ch2=document.querySelector('#contact h2');let fired=false;
+new IntersectionObserver(([en])=>{if(en.isIntersecting&&!fired){fired=true;const r=ch2.getBoundingClientRect();burst(r.left+Math.min(r.width,innerWidth*.6)/2,r.top+20)}},{threshold:.8}).observe(ch2);
+document.querySelectorAll('.contact .btn').forEach(b=>b.addEventListener('pointerenter',()=>{const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,40)}));
+
+/* easter egg: ↑ ↑ ↓ ↓ ← → ← → B A */
+const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let kp=0;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase().replace('и','b').replace('ф','a');kp=k===KON[kp]?kp+1:(k===KON[0]?1:0);
+ if(kp===KON.length){kp=0;burst(innerWidth/2,innerHeight/2,220);wave(0);botSay('Вы нашли пасхалку!')}});
+
+/* the tab misses you */
+const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?`Возвращайтесь — тут ${P.length} работ`:T0});
+console.log('%cПривет! Это портфолио Amainatari. Нажмите ↑ ↑ ↓ ↓ ← → ← → B A на странице.','font:700 14px sans-serif;color:#ff3eb5');
+
 /* drag frames */
 const wide=()=>innerWidth>600;
 let act=null,sx=0,sy=0,ox=0,oy=0,zi=10;
@@ -570,6 +646,8 @@ if(!reduce){
  const bot=document.createElement('div');bot.className='cur bot';bot.setAttribute('aria-hidden','true');bot.innerHTML=me.innerHTML;hero.appendChild(bot);
  let bx=0,by=0,last=null;
  const setBot=(x,y)=>{bx=x;by=y;bot.style.transform=`translate(${x}px,${y}px)`};
+ const bspan=bot.querySelector('span');let bst;
+ botSay=t=>{bot.style.opacity=1;me.style.visibility='hidden';bspan.textContent=t;bspan.classList.add('say');clearTimeout(bst);bst=setTimeout(()=>{bspan.classList.remove('say');bspan.textContent='Amainatari'},4200)};
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
  const tween=(ms,f)=>new Promise(res=>{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/ms);if(f(ease(k))===false||k>=1)return res();requestAnimationFrame(tick)};requestAnimationFrame(tick)});
