@@ -23,6 +23,10 @@
 
 Если у новой картинки пропорции не 781×613, добавьте её в объект `SZ` рядом.
 
+## Прямые ссылки на работы
+
+Каждую работу можно открыть по ссылке с решёткой, например `https://vashkosha-ship-it.github.io/portfolio/#aegis`. Короткие имена: aegis, shest-nedel, poster, semicvetik, unbounded, f7, kladbishche, neverlove, doklad, avtorskie-prava, fastfood, sport, domino, geometry, pechenka, hot-black, kuhni, mayaki, fonar, newyear, yandex, paycent, biolab, house, meditation, flowers.
+
 ## Секреты на странице
 
 - На холсте: V — перемещение, P — перо, C — комментарий, S — стикер, / — сообщение в чат курсора.

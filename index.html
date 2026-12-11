@@ -426,6 +426,9 @@ const P=[
 const SZ={'1200x675':['six','grave','fast','render3d','sem','law','conf'],'960x540':['domino'],'1x1':['kuhni','mayaki','fonar'],'720x900':['poster'],'1200x964':['newyear'],'902x1296':['book-'],'1800x886':['book-sheet']};
 const ratio=n=>{for(const k of Object.keys(SZ).reverse())if(SZ[k].some(p=>n.startsWith(p))){const[w,h]=k.split('x');return h/w}return 613/781};
 const SRC=n=>`img/${n}.jpg`,VID=n=>`img/${n}.mp4`;
+const SLUG={'book-1':'unbounded','render3d':'geometry','six-1':'shest-nedel','sem-1':'semicvetik','grave-1':'kladbishche','fast-1':'fastfood','conf-1':'doklad','law-1':'avtorskie-prava','coffee':'hot-black'};
+const slug=p=>SLUG[p.img]||p.img;
+const setHash=h=>{try{history.replaceState(null,'','#'+h)}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hash='<svg width="12" height="12"><use href="#hash"/></svg>';
 const short=p=>p.d.split(/[:.—]/)[0];
@@ -489,7 +492,7 @@ function show(k){sl=(k+slides.length)%slides.length;const p=P[cur];
  document.getElementById('cnt').textContent=slides.length>1?`${sl+1} / ${slides.length}`:'';
  th.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-current',j===sl);if(j===sl)b.scrollIntoView({block:'nearest',inline:'nearest'})});
 }
-function open(i){cur=i;const p=P[i];slides=[p.img,...(p.g||[])];
+function open(i){cur=i;const p=P[i];slides=[p.img,...(p.g||[])];setHash(slug(p));
  document.getElementById('sP').hidden=document.getElementById('sN').hidden=slides.length<2;
  th.innerHTML=slides.length>1?slides.map((n,j)=>`<button type="button" data-s="${j}" aria-label="Слайд ${j+1}"><img src="${SRC(n)}" alt=""></button>`).join(''):'';
  document.getElementById('dK').textContent=p.kind+(p.g?` · ${slides.length} ${p.unit||'слайдов'}`:'');document.getElementById('dT').textContent=p.t;document.getElementById('dD').textContent=p.d;
@@ -506,7 +509,11 @@ document.getElementById('dX').addEventListener('click',()=>dlg.close());
 document.getElementById('dP').addEventListener('click',()=>step(-1));
 document.getElementById('dN').addEventListener('click',()=>step(1));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{dM.innerHTML=''});
+dlg.addEventListener('close',()=>{dM.innerHTML='';if(P.some(p=>'#'+slug(p)===location.hash))setHash('works')});
+/* deep links: #aegis, #kuhni … open that work */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const i=P.findIndex(p=>slug(p)===h);
+ if(i<0)return;document.getElementById('works').scrollIntoView({behavior:'auto'});if(!(dlg.open&&cur===i))open(i)}
+addEventListener('hashchange',fromHash);setTimeout(fromHash,60);
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();slides.length>1?show(sl+1):step(1)}if(e.key==='ArrowLeft'){e.preventDefault();slides.length>1?show(sl-1):step(-1)}});
 let tx=null;const stage=document.getElementById('stage');
 stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
