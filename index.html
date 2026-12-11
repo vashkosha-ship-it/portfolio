@@ -335,7 +335,7 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
    <p>Я UX/UI дизайнер. Хочу делать жизнь людей проще с помощью <mark>удобного и запоминающегося</mark> интерфейса.</p>
    <p>Я исполнительная и ответственная, не стесняюсь задавать вопросы и умею обосновывать свои решения. Работаю с продуктом целиком: разбираюсь в задаче, собираю данные, строю прототип и довожу макеты до деталей.</p>
    <p>Кроме интерфейсов занимаюсь брендингом и исследованиями брендов — от бренд-кея до анализа соцсетей конкурентов, — а ещё делаю презентации, полиграфию, моушн и 3D-графику.</p>
-   <p>Последний большой проект — Aegis, мобильная библиотека по кибербезопасности. Я вела его одна восемь месяцев: продуктовый дизайн, интерфейс и бренд.</p>
+   <p>Последний большой проект — Aegis, мобильная библиотека по кибербезопасности. Я вела его одна восемь месяцев: продуктовый дизайн, интерфейс, бренд и разработка.</p>
   </div>
   <div class="panel">
    <h4><span>Слои</span><span style="color:var(--mute);font-weight:600">Навыки</span></h4>
@@ -355,10 +355,11 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
 <section class="sec contact" id="contact">
  <div class="wrap" style="position:relative;z-index:2">
   <h2>Есть проект? Давайте обсудим</h2>
-  <p>Беру фриланс-задачи и рассматриваю полную занятость. Напишите мне на Behance — отвечаю в сообщениях профиля.</p>
+  <p>Беру фриланс-задачи и рассматриваю полную занятость. Пишите на почту <b>vash.kosha@gmail.com</b> или на Behance.</p>
   <div class="cta" style="justify-content:flex-start">
-   <a class="btn solid" href="https://www.behance.net/amainatari">Написать на Behance</a>
-   <a class="btn" href="https://www.behance.net/amainatari">behance.net/amainatari</a>
+   <a class="btn solid" href="mailto:vash.kosha@gmail.com">Написать на почту</a>
+   <button class="btn" type="button" id="copyMail">Скопировать адрес</button>
+   <a class="btn" href="https://www.behance.net/amainatari">Behance</a>
   </div>
  </div>
  <div class="cur c1" aria-hidden="true"><svg class="ptr" style="color:var(--pink)"><use href="#ptr"/></svg><span style="background:var(--pink)">Amainatari</span></div>
@@ -396,7 +397,7 @@ dialog::backdrop{background:rgba(8,8,16,.82);backdrop-filter:blur(6px)}
 {
 const G='https://www.behance.net/gallery/';
 const P=[
- {img:'aegis',t:'Aegis',k:'app',kind:'Мобильное приложение, PWA',d:'Мобильная библиотека для тех, кто учится защищать данные: книги, тесты, AI-ассистент и AR-режим в одном PWA. Продуктовый дизайн, UI/UX и бренд, 2025–2026.',u:'250080893/Aegis-Mobile-Library-for-Cybersecurity-Knowledge'},
+ {img:'aegis',t:'Aegis',k:'app',kind:'Мобильное приложение, PWA',d:'Мобильная библиотека для тех, кто учится защищать данные: книги, тесты, AI-ассистент и AR-режим в одном PWA. Продуктовый дизайн, UI/UX, бренд и разработка, 2025–2026. Figma и VS Code.',u:'250080893/Aegis-Mobile-Library-for-Cybersecurity-Knowledge'},
  {img:'six-1',t:'Шесть недель',k:'brand',kind:'Брендинг, бренд-кей',d:'Бренд сервиса, который сдаёт одежду напрокат на время травмы. Бренд-кей по модели Unilever: конкуренты, аудитория, инсайт, выгоды, ценности и суть бренда — «Это ненадолго. Оденься по-человечески».',g:['six-2','six-3','six-7','six-11','six-12','six-13']},
  {img:'poster',t:'Ты можешь больше',k:'graphic',kind:'Моушн-постер',d:'Анимированный мотивационный плакат: светящаяся точка ведёт по горной тропе к вершине, а в финале проявляется надпись «Ты можешь больше».',v:'poster'},
  {img:'sem-1',t:'Семицветик',k:'deck',kind:'Продукт и презентация',d:'Механический органайзер для ежедневных приёмов лекарств: 7 съёмных капсул на неделю, по 3 отсека на утро, день и вечер, тактильные метки и никакой электроники. Концепция продукта, аудитория, механика, сравнение с аналогами и экономика цены 800 ₽.',g:['sem-2','sem-3','sem-4','sem-5','sem-6','sem-7','sem-8','sem-9','sem-10']},
@@ -520,7 +521,7 @@ stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true})
 stage.addEventListener('touchend',e=>{if(tx===null||slides.length<2)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(sl+(d<0?1:-1));tx=null});
 
 /* layers */
-const L=[['frame','Дизайн-концепции',0],['frame','Сайты и лендинги',1],['frame','Мобильные приложения',1],['frame','Брендинг',0],['frame','Бренд-кей и позиционирование',1],['frame','Исследования брендов и соцсетей',1],['comp','Прототипирование',0],['text','UX-исследования',0],['text','Юзабилити',0],['frame','Презентации и полиграфия',0],['comp','Моушн и 3D-графика',0],['img','Figma',0],['img','Photoshop',0],['img','Illustrator',0],['img','After Effects',0]];
+const L=[['frame','Дизайн-концепции',0],['frame','Сайты и лендинги',1],['frame','Мобильные приложения',1],['frame','Брендинг',0],['frame','Бренд-кей и позиционирование',1],['frame','Исследования брендов и соцсетей',1],['comp','Прототипирование',0],['text','UX-исследования',0],['text','Юзабилити',0],['frame','Презентации и полиграфия',0],['comp','Моушн и 3D-графика',0],['img','Figma',0],['img','Photoshop',0],['img','Illustrator',0],['img','After Effects',0],['img','PowerPoint',0],['img','VS Code',0]];
 const I={frame:'<use href="#hash"/>',comp:'<path d="M8 1.5l3 3-3 3-3-3zM8 8.5l3 3-3 3-3-3zM4.5 5l3 3-3 3-3-3zM11.5 5l3 3-3 3-3-3z" fill="var(--pink)"/>',text:'<path d="M3 3h10M8 3v10" stroke="currentColor" stroke-width="1.6" fill="none"/>',img:'<rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M3 12l3.5-4 3 3 2-2 2.5 3" stroke="currentColor" stroke-width="1.2" fill="none"/>'};
 document.getElementById('layers').innerHTML=L.map(([k,t,s])=>`<li class="${s?'sub':''}"><svg viewBox="${k==='frame'?'0 0 12 12':'0 0 16 16'}">${I[k]}</svg>${esc(t)}</li>`).join('');
 
@@ -606,7 +607,7 @@ hero.addEventListener('pointerleave',()=>chs.forEach(c=>{c.style.removeProperty(
 /* cursor chat: press / on the canvas, Amainatari answers */
 const chat=document.getElementById('chat'),chatIn=document.getElementById('chatIn');let botSay=()=>{};
 function openChat(){const t=you.style.transform.match(/-?[\d.]+/g)||[0,0];chat.style.left=t[0]+'px';chat.style.top=t[1]+'px';chat.classList.add('on');chatIn.value='';chatIn.focus()}
-const REPLY=['Привет! Рада, что заглянули','Спасибо! Загляните в «Работы» ниже','Пишите на Behance — отвечу','Попробуйте стикеры на панели слева','Хорошего дня!'];let ri=0;
+const REPLY=['Привет! Рада, что заглянули','Спасибо! Загляните в «Работы» ниже','Пишите на vash.kosha@gmail.com — отвечу','Попробуйте стикеры на панели слева','Хорошего дня!'];let ri=0;
 chatIn.addEventListener('keydown',e=>{if(e.key==='Escape'){chat.classList.remove('on')}
  if(e.key==='Enter'){const v=chatIn.value.trim();chat.classList.remove('on');if(!v)return;yl.textContent=v;yl.classList.add('say');
   setTimeout(()=>{yl.classList.remove('say');yl.textContent='Вы'},4500);setTimeout(()=>botSay(REPLY[ri++%REPLY.length]),1100)}});
@@ -629,6 +630,10 @@ document.querySelectorAll('.contact .btn').forEach(b=>b.addEventListener('pointe
 const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let kp=0;
 addEventListener('keydown',e=>{const k=e.key.toLowerCase().replace('и','b').replace('ф','a');kp=k===KON[kp]?kp+1:(k===KON[0]?1:0);
  if(kp===KON.length){kp=0;burst(innerWidth/2,innerHeight/2,220);wave(0);botSay('Вы нашли пасхалку!')}});
+
+/* copy e-mail */
+const cm=document.getElementById('copyMail');
+cm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('vash.kosha@gmail.com');cm.textContent='Адрес скопирован'}catch(e){cm.textContent='vash.kosha@gmail.com'}setTimeout(()=>cm.textContent='Скопировать адрес',2500)});
 
 /* the tab misses you */
 const T0=document.title;document.addEventListener('visibilitychange',()=>{document.title=document.hidden?`Возвращайтесь — тут ${P.length} работ`:T0});
